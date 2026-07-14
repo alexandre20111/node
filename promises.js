@@ -6,16 +6,37 @@ let stocks = {
     toppings : ["chocolate", "panuts"]
 }
 
-function order(){
-	return new Promise((resolve, reject)=>{
+function order(fruit_name){
+	return new Promise((resolve)=>{
 
-		setTimeout(()=>{
-        	console.log(`${stocks.fruits[fruit_name]} was selected`);
-    	}, 2000)
-
+		resolve(
+			setTimeout(()=>{
+				console.log(`${stocks.fruits[fruit_name]} was selected`);
+			}, 2000)
+		)
 	}) 
 }
 
-function production(etape, duree){
+
+function production(operation, time){
 	
+	return new Promise((resolve)=>{
+		setTimeout(()=>{
+			let log = resolve(operation)
+			console.log(message);
+			
+		}, time)
+	})
 }
+	
+order(0)
+.then((reussie)=>{
+	console.log(reussie)
+
+	return production("hello zorld", 5000)
+})
+.then((message)=>{
+})
+
+
+
