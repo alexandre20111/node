@@ -121,46 +121,70 @@
 
 
 
-function commanderProduit(){
-	console.log("En attente d'une commande...");
+// function commanderProduit(){
+// 	console.log("En attente d'une commande...");
 	
+// 	return new Promise((resolve, reject)=>{
+// 		setTimeout(()=>{
+// 			resolve("Commande reçue.")
+// 		}, 2000)
+// 	})
+// }
+
+// function emballerProduit(){
+// 	return new Promise((resolve, reject)=>{
+// 		setTimeout(()=>{
+// 			resolve("Produit emballé.")
+// 		}, 2000)
+// 	})
+// }
+
+// function livrerProduit(){
+// 	return new Promise((resolve, reject)=>{
+// 		setTimeout(()=>{
+// 			resolve("Produit expédié.")
+// 		}, 2000)
+// 	})
+// }
+
+// commanderProduit()
+// .then((message)=>{
+// 	console.log(message);
+// 	return emballerProduit()
+// })
+// .then((message)=>{
+// 	console.log(message);
+// 	return livrerProduit()
+// })
+// .then((message)=>{
+// 	console.log(message);
+// 	console.log("Livraison terminée.");
+// })
+
+
+
+
+
+
+function creerServer(){
 	return new Promise((resolve, reject)=>{
+
+		const serverDispo = false
+
 		setTimeout(()=>{
-			resolve("Commande reçue.")
-		}, 2000)
+			if(serverDispo){
+				resolve('Connexion reussie.');
+			}else{
+				reject('Serveur indisponible.')
+			}
+		}, 3000)
 	})
 }
 
-function emballerProduit(){
-	return new Promise((resolve, reject)=>{
-		setTimeout(()=>{
-			resolve("Produit emballé.")
-		}, 2000)
-	})
-}
-
-function livrerProduit(){
-	return new Promise((resolve, reject)=>{
-		setTimeout(()=>{
-			resolve("Produit expédié.")
-		}, 2000)
-	})
-}
-
-commanderProduit()
-.then((message)=>{
-	console.log(message);
-	return emballerProduit()
-})
-.then((message)=>{
-	console.log(message);
-	return livrerProduit()
-})
-.then((message)=>{
-	console.log(message);
-	console.log("Livraison terminée.");
-})
-
+creerServer()
+	.then((message)=>console.log(message))
+	.catch((erreur)=>console.log(erreur))
+	.finally(()=>console.log('Fin de la tentative'))
 
 
 
