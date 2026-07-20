@@ -1,0 +1,24 @@
+{
+  "name": "node",
+  "version": "1.0.0",
+  "description": "",
+  "main": "server.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "start": "node server.js"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/alexandre20111/node.git"
+  },
+  "author": "hp",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/alexandre20111/node/issues"
+  },
+  "homepage": "https://github.com/alexandre20111/node#readme",
+  "dependencies": {
+    "express": "^5.2.1",
+    "uuid": "^14.0.1"
+  }
+}
